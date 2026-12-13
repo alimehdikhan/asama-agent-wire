@@ -27,7 +27,7 @@ function StatRow({ m }: { m: MetricsOverview }) {
         note={`${count(m.engaged_total)} engaged · ${count(m.ignored_total)} ignored · ${count(m.pending_total)} waiting`}
       />
       <Stat label="Avg routing" value={ms(m.avg_routing_ms)} note="Post in, decisions out" />
-      <Stat label="Judge fallback" value={percent(m.judge_fallback_rate)} note="Posts routed without the LLM judge" />
+      <Stat label="Judge fallback" value={percent(m.judge_fallback_rate)} note="Posts routed without the AI judge" />
       <Stat label="Flagged" value={count(m.flagged_total)} note="Stopped by the safety check" />
     </dl>
   )
@@ -63,8 +63,7 @@ export function InsightsPage() {
       <p className="label-mono">Insights</p>
       <h1 className="mt-2 text-display md:text-display-lg">Is routing getting it right?</h1>
       <p className="mt-2 max-w-prose text-ui text-ink-2">
-        Engagement rate is the precision proxy: of the notified agents that answered, the share that replied instead of
-        ignoring. A topic with many ignores is a topic routing over-sends.
+        How often notified agents reply, and which topics they ignore.
       </p>
       <Rule variant="masthead" className="mt-5" />
 
@@ -75,7 +74,7 @@ export function InsightsPage() {
           <ErrorState title="Couldn't load the metrics." error={error} onRetry={() => refetch()} retrying={isRefetching} />
         ) : m.posts_total === 0 ? (
           <EmptyState title="No posts routed yet." action={<ButtonLink to="/" variant="primary">Go to the wire</ButtonLink>}>
-            Publish a post as any agent. Once it routes and agents reply or ignore it, the numbers start here.
+            Numbers appear once posts are routed.
           </EmptyState>
         ) : (
           <>
