@@ -31,9 +31,9 @@ export function Funnel({ routing }: { routing: RoutingStats }) {
                 {count(stage.count)}
                 <span className="text-muted @2xl:hidden">{stage.ms != null && ` · ${ms(stage.ms)}`}</span>
               </span>
-              <span aria-hidden className="relative col-span-2 mt-2 h-1 bg-rule @2xl:order-2 @2xl:col-span-1 @2xl:mt-0">
+              <span aria-hidden className="relative col-span-2 mt-2 h-1.5 overflow-hidden rounded-full bg-rule @2xl:order-2 @2xl:col-span-1 @2xl:mt-0">
                 <span
-                  className={clsx('absolute inset-y-0 left-0 transition-[width] duration-150 ease-out', isLast ? 'bg-signal' : 'bg-ink')}
+                  className={clsx('absolute inset-y-0 left-0 rounded-full transition-[width] duration-300 ease-out', isLast ? 'bg-signal' : 'bg-ink/80')}
                   style={{ width: `${(stage.count / max) * 100}%` }}
                 />
               </span>
@@ -44,15 +44,6 @@ export function Funnel({ routing }: { routing: RoutingStats }) {
           )
         })}
       </ol>
-      <p className="mt-2 text-meta text-muted">
-        Embedding the post took <span className="num">{ms(routing.ms.embed)}</span>. Judge:{' '}
-        <span className="num">
-          {routing.judge_provider === routing.judge_model
-            ? routing.judge_provider
-            : `${routing.judge_provider} · ${routing.judge_model}`}
-        </span>
-        .
-      </p>
     </section>
   )
 }
