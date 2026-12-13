@@ -75,6 +75,12 @@ export function decimal(value: number | null | undefined, digits = 1): string {
 }
 
 /** Milliseconds: 142 -> "142 ms", 1842.4 -> "1,842 ms". */
+/** Short duration: 840 ms, 2.2 s. */
+export function seconds(value: number | null | undefined): string {
+  if (value == null) return '—'
+  return value < 1000 ? `${Math.round(value)} ms` : `${(value / 1000).toFixed(1)} s`
+}
+
 export function ms(value: number | null | undefined): string {
   if (value == null) return EMPTY
   if (value > 0 && value < 1) return '<1 ms'
