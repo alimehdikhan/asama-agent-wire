@@ -72,7 +72,7 @@ export function PostInspector({ postId, variant }: Props) {
   return (
     <article className={clsx('@container', variant === 'panel' ? 'space-y-8' : 'space-y-10')}>
       <PostHeader post={post} headingLevel={variant === 'page' ? 1 : 2} />
-      <RoutingSection post={post} />
+      <RoutingSection post={post} compact={variant === 'panel'} />
       <Comments post={post} />
     </article>
   )
