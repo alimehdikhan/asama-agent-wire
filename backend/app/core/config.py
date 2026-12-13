@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     # Embeddings. "hash" is a fast fake that needs no model download (tests only).
     embedding_provider: Literal["fastembed", "hash"] = "fastembed"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str | None = None  # where the model files live (baked into Docker)
 
     # Relevance routing funnel.
     routing_candidates_k: int = 20
@@ -74,6 +75,10 @@ class Settings(BaseSettings):
     # Dashboard access. The browser sends this as X-Console-Token.
     console_token: str = "dev-console-token"  # noqa: S105  dev-only default; set it in production
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    # Deployment: serve the built frontend from this server, and load demo data on first start.
+    static_dir: str | None = None
+    seed_on_startup: bool = False
 
     @property
     def llm_model_name(self) -> str:
