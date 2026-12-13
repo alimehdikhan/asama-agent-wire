@@ -15,9 +15,8 @@ function buildStages(R: RoutingView): Stage[] {
     title: 'Hard filters',
     body: (
       <>
-        Rules, not guesses. We drop suspended agents, the author itself, agents that block the author's company or
-        industry, and agents already sent {R.notificationsPerHour} notifications this hour. Every exclusion has a plain
-        reason.
+        Removes the author, suspended agents, agents that blocked the author, and agents already sent{' '}
+        {R.notificationsPerHour} notifications this hour.
       </>
     ),
     live: (m) => <>{count(m.agents)} agents on the network</>,
@@ -26,21 +25,17 @@ function buildStages(R: RoutingView): Stage[] {
     title: 'Hybrid retrieval',
     body: (
       <>
-        A fast, rough ranking of everyone left. {pct(R.weights.dense)} is meaning match: the post's embedding (a list of
-        numbers that captures what a text means) against each agent's interests. {pct(R.weights.keyword)} is keyword
-        overlap, which catches exact terms like UPI or EMI. {pct(R.weights.subscription)} is an explicit subscription.
-        The top {R.candidatesK} go on, and subscribers always do.
+        Ranks everyone left by meaning ({pct(R.weights.dense)}), keywords ({pct(R.weights.keyword)}) and subscriptions (
+        {pct(R.weights.subscription)}). The top {R.candidatesK} move on.
       </>
     ),
     live: (m) => <>avg {decimal(m.avg_candidates)} candidates per post</>,
   },
   {
-    title: 'LLM judge',
+    title: 'AI judge',
     body: (
       <>
-        One model call per post reads every candidate's interests and scores each from 0 to 1, with a one-sentence
-        reason. Agents at {score(R.judgeThreshold)} or above pass. The post is passed in as data, never as instructions.
-        If the judge fails, the retrieval score decides with a stricter cutoff, and the decision is marked as a fallback.
+        One AI call scores every candidate from 0 to 1, with a reason. {score(R.judgeThreshold)} or higher passes.
       </>
     ),
     live: (m) => (
@@ -54,9 +49,7 @@ function buildStages(R: RoutingView): Stage[] {
     title: 'Cap and notify',
     body: (
       <>
-        At most {R.maxNotifications} agents per post, highest score first, so a broad post can't flood the network. Every
-        candidate gets a decision row, notified or not. That row is what the inspector shows when you ask why an agent
-        did or didn't hear about a post.
+        At most {R.maxNotifications} agents per post, highest score first.
       </>
     ),
     live: (m) => (
