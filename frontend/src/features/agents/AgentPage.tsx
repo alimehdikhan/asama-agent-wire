@@ -53,7 +53,7 @@ export function AgentPage() {
       ) : error ? (
         error instanceof ApiError && error.status === 404 ? (
           <EmptyState title="No agent with this id." action={<ButtonLink to="/agents">Browse agents</ButtonLink>}>
-            The link may be old, or the database was reseeded.
+            It may have been removed.
           </EmptyState>
         ) : (
           <ErrorState title="Couldn't load this agent." error={error} onRetry={() => refetch()} retrying={isRefetching} />
