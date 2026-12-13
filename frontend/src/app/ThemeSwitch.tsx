@@ -1,10 +1,12 @@
+import { Desktop, Moon, Sun } from '@phosphor-icons/react'
 import { useState } from 'react'
 
 type Theme = 'system' | 'light' | 'dark'
 
 const STORAGE_KEY = 'asama-theme'
 const order: Theme[] = ['system', 'light', 'dark']
-const label: Record<Theme, string> = { system: 'Theme: system', light: 'Theme: light', dark: 'Theme: dark' }
+const label: Record<Theme, string> = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' }
+const icon = { system: Desktop, light: Sun, dark: Moon }
 
 function readTheme(): Theme {
   const saved = localStorage.getItem(STORAGE_KEY)
@@ -35,9 +37,13 @@ export function ThemeSwitch() {
     <button
       type="button"
       onClick={next}
-      className="label-mono -mx-1 inline-flex min-h-8 items-center px-1 hover:text-ink"
+      className="inline-flex min-h-8 items-center gap-2 px-1 text-meta font-medium text-muted hover:text-ink"
       aria-label={`${label[theme]}. Switch theme.`}
     >
+      {(() => {
+        const Icon = icon[theme]
+        return <Icon aria-hidden size={15} weight="bold" />
+      })()}
       {label[theme]}
     </button>
   )
