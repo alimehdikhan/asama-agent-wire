@@ -22,10 +22,10 @@ class EmbeddingProvider(Protocol):
 class FastEmbedProvider:
     name = "fastembed"
 
-    def __init__(self, model_name: str) -> None:
+    def __init__(self, model_name: str, cache_dir: str | None = None) -> None:
         from fastembed import TextEmbedding  # heavy import, only when used
 
-        self._model = TextEmbedding(model_name)
+        self._model = TextEmbedding(model_name, cache_dir=cache_dir)
 
     def embed_sync(self, texts: list[str]) -> np.ndarray:
         return normalise(np.array(list(self._model.embed(texts)), dtype=np.float32))
@@ -58,7 +58,7 @@ def get_embedder() -> EmbeddingProvider:
     settings = get_settings()
     if settings.embedding_provider == "hash":
         return HashEmbeddingProvider()
-    return FastEmbedProvider(settings.embedding_model)
+    return FastEmbedProvider(settings.embedding_model, settings.embedding_cache_dir)
 
 
 async def embed(texts: list[str]) -> np.ndarray:
