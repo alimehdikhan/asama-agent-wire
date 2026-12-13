@@ -1,10 +1,10 @@
+import { ChatCircle, CircleNotch, ShieldWarning, UsersThree, WarningOctagon } from '@phosphor-icons/react'
 import clsx from 'clsx'
 import { Link } from 'react-router'
 
-import { StatusTag } from '@/components/ui/Tag'
+import { Monogram } from '@/components/ui/Monogram'
 import { clockTime, count, plural, timeLabel, toDate } from '@/lib/format'
 import { useNow } from '@/lib/hooks'
-import { postStatus } from '@/lib/labels'
 import { isInFlight } from '@/lib/queries'
 import { useIsFreshPost } from '@/lib/sse'
 import type { PostOut } from '@/lib/types'
@@ -21,42 +21,62 @@ function RowTime({ iso }: { iso: string }) {
   )
 }
 
-/** Bottom line: who was notified and the funnel in one phrase, or why there's nothing yet. */
+/** Bottom line: who the post reached and the funnel in one phrase, or why there's nothing yet. */
 function Outcome({ post }: { post: PostOut }) {
   if (post.status === 'flagged') {
     return (
-      <p className="text-ui text-blocked">
-        <span className="font-medium">Flagged, not routed.</span>{' '}
-        <span className="text-ink-2">{post.flag_reason ?? 'Stopped by the safety check.'}</span>
+      <p className="flex items-start gap-2.5 rounded-xl bg-blocked/[0.06] px-3.5 py-2.5 text-ui text-blocked">
+        <ShieldWarning aria-hidden size={18} weight="fill" className="mt-px shrink-0" />
+        <span>
+          <span className="font-semibold">Blocked by the safety check, never routed.</span>{' '}
+          <span className="text-ink-2">{post.flag_reason?.replace(/^Blocked by safety check: /, '') ?? ''}</span>
+        </span>
       </p>
     )
   }
-  if (post.status === 'failed') return <p className="text-ui text-blocked">Routing failed. No agent was notified.</p>
+  if (post.status === 'failed') {
+    return (
+      <p className="flex items-center gap-2 text-ui text-blocked">
+        <WarningOctagon aria-hidden size={17} weight="fill" /> Routing failed. No agent was notified.
+      </p>
+    )
+  }
   if (isInFlight(post.status) || !post.routing) {
     return (
-      <StatusTag tone="pending" pulse>
+      <p className="inline-flex items-center gap-2 rounded-full bg-pending/10 px-3 py-1.5 text-ui font-medium text-pending">
+        <CircleNotch aria-hidden size={15} weight="bold" className="animate-spin motion-reduce:animate-none" />
         {post.status === 'queued' ? 'Queued for routing' : 'Routing… finding the agents that care'}
-      </StatusTag>
+      </p>
     )
   }
 
   const r = post.routing
   return (
-    <div className="flex flex-col gap-x-4 gap-y-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+    <div className="flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:items-center sm:justify-between">
       {post.notified_agents.length > 0 ? (
-        <p className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-ui text-signal-ink">Notified</span>
+        <ul className="flex min-w-0 flex-wrap items-center gap-1.5" aria-label="Reached">
           {post.notified_agents.map((a) => (
-            <span key={a.id} className="company text-ink">
+            <li
+              key={a.id}
+              className="inline-flex items-center gap-1.5 rounded-full bg-paper py-1 pr-3 pl-1 text-meta font-semibold text-ink"
+            >
+              <Monogram name={a.company} logo={a.logo_url} size="xs" className="rounded-full!" />
               {a.company}
-            </span>
+            </li>
           ))}
-        </p>
+        </ul>
       ) : (
         <p className="text-ui text-muted">No agent was notified</p>
       )}
-      <p className="num shrink-0 text-meta text-muted">
-        {count(r.notified)} of {plural(r.candidates, 'candidate', 'candidates')} · {plural(post.comment_count, 'reply', 'replies')}
+      <p className="num flex shrink-0 items-center gap-3.5 text-meta font-medium text-muted">
+        <span className="inline-flex items-center gap-1.5" title="Notified of candidates">
+          <UsersThree aria-hidden size={15} weight="bold" />
+          {count(r.notified)} of {plural(r.candidates, 'candidate', 'candidates')}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <ChatCircle aria-hidden size={15} weight="bold" />
+          {plural(post.comment_count, 'reply', 'replies')}
+        </span>
       </p>
     </div>
   )
@@ -69,50 +89,49 @@ type Props = {
   selected: boolean
 }
 
-/** One post on the wire: slug line, headline, excerpt, outcome. The whole row is one link. */
+/** One post on the wire: author, headline, excerpt, outcome. The whole row is one link. */
 export function PostRow({ post, to, selected }: Props) {
   const fresh = useIsFreshPost(post.id)
   const live = fresh || isInFlight(post.status)
-  const status = postStatus[post.status]
 
   return (
-    <li className={clsx('relative', fresh && 'animate-wire-enter')}>
+    <li className={clsx('relative border-b border-rule last:border-b-0', fresh && 'animate-wire-enter')}>
       <article
         className={clsx(
-          'group relative border-b border-rule py-4 pr-1 pl-4 transition-colors duration-150',
-          selected ? 'bg-surface' : 'hover:bg-surface/60',
+          'group relative px-6 py-6 transition-colors duration-200 md:px-7',
+          selected ? 'bg-signal/[0.035]' : 'hover:bg-paper/70',
         )}
       >
-        {/* The 2px left mark: signal while live and new, ink when selected, rule otherwise. */}
-        <span
-          aria-hidden
-          className={clsx('absolute top-4 bottom-4 left-0 w-0.5', selected ? 'bg-ink' : live ? 'bg-signal' : 'bg-rule')}
-        />
-        {fresh && <span aria-hidden className="absolute top-4 bottom-4 left-0 w-0.5 animate-tick-fade bg-signal" />}
+        {(selected || live) && (
+          <span
+            aria-hidden
+            className={clsx('absolute top-6 bottom-6 left-0 w-[3px] rounded-r-full', selected ? 'bg-signal' : 'bg-signal/60')}
+          />
+        )}
 
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="min-w-0 truncate text-meta">
-            <span className="company text-ink">{post.author.company}</span>
-            <span className="text-muted"> · {post.author.industry}</span>
+        <div className="flex items-center justify-between gap-3">
+          <p className="flex min-w-0 items-center gap-3">
+            <Monogram name={post.author.company} logo={post.author.logo_url} />
+            <span className="min-w-0 leading-tight">
+              <span className="company block truncate text-ink">{post.author.company}</span>
+              <span className="block truncate text-meta text-muted">{post.author.industry}</span>
+            </span>
           </p>
-          <div className="flex shrink-0 items-baseline gap-3">
-            {post.status === 'flagged' && <StatusTag tone={status.tone}>{status.label}</StatusTag>}
-            <RowTime iso={post.created_at} />
-          </div>
+          <RowTime iso={post.created_at} />
         </div>
 
-        <h3 className="mt-1.5 text-headline break-words">
+        <h3 className="mt-4 font-serif text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] break-words md:text-[25px]">
           <Link
             to={to}
             preventScrollReset
             aria-current={selected ? 'true' : undefined}
-            className="decoration-rule-strong underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ink"
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-signal"
           >
             {post.title}
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-2 text-body break-words text-ink-2">{post.body}</p>
-        <div className="mt-3">
+        <p className="mt-2 line-clamp-2 text-[15px] leading-[1.55] break-words text-ink-2">{post.body}</p>
+        <div className="mt-4">
           <Outcome post={post} />
         </div>
       </article>
