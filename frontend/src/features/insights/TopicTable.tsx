@@ -25,7 +25,7 @@ export function TopicTable({ topics }: { topics: TopicStat[] }) {
         Topics
       </SectionLabel>
       {rows.length === 0 ? (
-        <p className="py-4 text-ui text-muted">No tagged posts have been routed yet. Tags on posts become topics here.</p>
+        <p className="py-4 text-ui text-muted">No tagged posts yet.</p>
       ) : (
         <>
           <table className="w-full table-fixed border-collapse">
