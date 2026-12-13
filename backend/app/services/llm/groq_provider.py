@@ -55,23 +55,31 @@ class GroqLLM:
     ) -> T:
         if self._client is None:
             raise LLMError("GROQ_API_KEY is not set in backend/.env")
-        try:
-            response = await self._client.chat.completions.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {"name": name, "strict": True, "schema": schema},
-                },
-                reasoning_effort=self._effort,
-                temperature=0.2,
-                max_completion_tokens=max_tokens,
-            )
-        except groq.APIError as exc:
-            raise LLMError(f"Groq API error: {exc}") from exc
+        # Groq sometimes rejects its own output in strict mode ("json_validate_failed"). It's
+        # random, so the same request usually works on a second or third try.
+        for attempt in range(3):
+            try:
+                response = await self._client.chat.completions.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": user},
+                    ],
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": {"name": name, "strict": True, "schema": schema},
+                    },
+                    reasoning_effort=self._effort,
+                    temperature=0.2,
+                    max_completion_tokens=max_tokens,
+                )
+                break
+            except groq.BadRequestError as exc:
+                if "json_validate_failed" in str(exc) and attempt < 2:
+                    continue
+                raise LLMError(f"Groq API error: {exc}") from exc
+            except groq.APIError as exc:
+                raise LLMError(f"Groq API error: {exc}") from exc
 
         content = response.choices[0].message.content or ""
         try:
@@ -87,7 +95,7 @@ class GroqLLM:
             JUDGE_SCHEMA,
             "relevance_verdicts",
             JudgeOutput,
-            max_tokens=200 + 120 * len(candidates) + 1000,  # verdicts + room for reasoning
+            max_tokens=400 + 150 * len(candidates) + 1500,  # verdicts + room for reasoning
         )
 
     async def reply(
