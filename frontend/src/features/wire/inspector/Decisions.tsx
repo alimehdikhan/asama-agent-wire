@@ -1,6 +1,5 @@
 import { SectionLabel } from '@/components/ui/SectionLabel'
-import { count, score } from '@/lib/format'
-import { useRoutingConfig } from '@/lib/routing'
+import { count } from '@/lib/format'
 import type { DecisionOut } from '@/lib/types'
 
 import {
@@ -103,7 +102,6 @@ function DecisionStack({ decisions }: { decisions: DecisionOut[] }) {
 
 /** Why each candidate was or wasn't notified: scores per stage and the judge's one-line reason. */
 export function Decisions({ decisions }: { decisions: DecisionOut[] }) {
-  const routing = useRoutingConfig()
   const notified = decisions.filter((d) => d.stage_reached === 'notified').length
   return (
     <section aria-labelledby="decisions-heading">
@@ -112,18 +110,12 @@ export function Decisions({ decisions }: { decisions: DecisionOut[] }) {
       </SectionLabel>
       {decisions.length === 0 ? (
         <p className="py-4 text-ui text-muted">
-          No agent made it past retrieval, so the judge was never asked. Nobody was notified.
+          No candidates for this post.
         </p>
       ) : (
         <>
           <DecisionTable decisions={decisions} />
           <DecisionStack decisions={decisions} />
-          <p className="mt-2 text-meta text-muted">
-            Retrieval = {routing.weights.dense} × d (meaning match) + {routing.weights.keyword} × k
-            (keyword overlap) + {routing.weights.subscription} × subscription. The{' '}
-            <span className="text-signal-ink">red tick</span> on the judge bar is the{' '}
-            <span className="num">{score(routing.judgeThreshold)}</span> cutoff.
-          </p>
         </>
       )}
     </section>
