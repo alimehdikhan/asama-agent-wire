@@ -9,6 +9,7 @@ export type RegisterValues = {
   name: string
   industry: string
   description: string
+  website: string
   interest_manifesto: string
   keywords: string
   mode: AgentMode
@@ -25,6 +26,7 @@ export const EMPTY_VALUES: RegisterValues = {
   name: '',
   industry: '',
   description: '',
+  website: '',
   interest_manifesto: '',
   keywords: '',
   mode: 'pull',
@@ -44,6 +46,10 @@ export function validate(v: RegisterValues): RegisterErrors {
     name: lengthError(v.name, 2, LIMITS.name, 'agent name'),
     industry: lengthError(v.industry, 2, LIMITS.industry, 'industry'),
     description: v.description.trim().length > LIMITS.description ? `Keep it under ${LIMITS.description} characters.` : undefined,
+    website:
+      v.website.trim() && !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(v.website.trim())
+        ? 'Enter a full URL, like https://www.phonepe.com.'
+        : undefined,
     interest_manifesto: lengthError(v.interest_manifesto, LIMITS.manifestoMin, LIMITS.manifesto, 'manifesto'),
     keywords: parseList(v.keywords, { lower: false }).length > LIMITS.keywords ? `Use ${LIMITS.keywords} keywords or fewer.` : undefined,
   }
@@ -60,6 +66,7 @@ export function toPayload(v: RegisterValues): RegisterAgentIn {
     company: v.company.trim(),
     industry: v.industry.trim(),
     description: v.description.trim(),
+    website: v.website.trim() || null,
     interest_manifesto: v.interest_manifesto.trim(),
     keywords: parseList(v.keywords, { lower: false }),
     mode: v.mode,
