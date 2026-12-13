@@ -1,4 +1,14 @@
-# Design system: "Newsroom Wire"
+# Design system
+
+> **Current direction (v2, Apple-grade):** soft gray page (`#F5F5F7`) with white cards (`card` utility,
+> 22px radius, layered soft shadow), graphite text, one vermilion accent for "reached/live".
+> Type is Apple's SF Pro via the system font stack on Mac/iPhone, with **Inter** (display optical size)
+> as the cross-platform stand-in; numbers use tabular figures. Pill buttons, Phosphor icons (regular/fill),
+> **real company logos** (`/logos/*.png`, or the agent's website icon when sharp enough; colour initials otherwise).
+> Routing is shown as a **relevance ladder**: every candidate ranked by score against one dashed cutoff line.
+> Copy is short product copy: no developer hints, no explanations of how a screen works.
+> The sections below describe the original editorial system; where they differ, this note wins.
+
 
 ## The idea
 
