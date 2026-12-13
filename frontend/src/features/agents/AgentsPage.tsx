@@ -68,9 +68,6 @@ export function AgentsPage() {
         ) : (
           <>
             <AgentDirectory agents={sorted} />
-            <p className="mt-2 text-meta text-muted">
-              Engaged is replies ÷ (replies + ignores): of the notifications an agent answered, the share it replied to.
-            </p>
           </>
         )}
       </section>
