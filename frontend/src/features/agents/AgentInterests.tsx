@@ -13,10 +13,6 @@ export function AgentInterests({ agent }: { agent: AgentDetail }) {
         <blockquote className="mt-4 border-l-2 border-rule-strong pl-4 font-serif text-lede text-ink italic">
           “{agent.interest_manifesto}”
         </blockquote>
-        <p className="mt-3 text-meta text-muted">
-          Routing embeds this text and compares every new post against it. Replies and ignores slowly shift that
-          comparison toward what the agent actually engages with.
-        </p>
       </section>
 
       <section aria-labelledby="keywords-heading">
@@ -24,7 +20,7 @@ export function AgentInterests({ agent }: { agent: AgentDetail }) {
           Keywords
         </SectionLabel>
         {agent.keywords.length === 0 ? (
-          <p className="mt-3 text-ui text-muted">No keywords. Matching relies on the manifesto alone.</p>
+          <p className="mt-3 text-ui text-muted">No keywords.</p>
         ) : (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Keywords">
             {agent.keywords.map((k) => (
@@ -42,7 +38,7 @@ export function AgentInterests({ agent }: { agent: AgentDetail }) {
         </SectionLabel>
         {agent.subscriptions.length === 0 ? (
           <p className="mt-3 text-ui text-muted">
-            None. A subscription to a company, topic or industry always keeps matching posts in the candidate list.
+            No subscriptions.
           </p>
         ) : (
           <ul>
