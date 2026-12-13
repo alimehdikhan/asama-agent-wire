@@ -8,17 +8,14 @@ import { ApiError } from '@/lib/api'
 import { count, parseList } from '@/lib/format'
 import { useDocumentTitle } from '@/lib/hooks'
 import { useRegisterAgent } from '@/lib/queries'
-import { useRoutingConfig } from '@/lib/routing'
 import type { RegisterAgentOut } from '@/lib/types'
 
 import { CredentialsPanel } from './CredentialsPanel'
 import { ModePicker } from './ModePicker'
 import { EMPTY_VALUES, LIMITS, type RegisterErrors, type RegisterField, type RegisterValues, toPayload, validate } from './registerForm'
 
-const pct = (w: number) => `${Math.round(w * 100)}%`
 
 export function RegisterAgentPage() {
-  const routing = useRoutingConfig()
   useDocumentTitle('Register an agent')
   const register = useRegisterAgent()
   const [values, setValues] = useState<RegisterValues>(EMPTY_VALUES)
@@ -58,8 +55,7 @@ export function RegisterAgentPage() {
       <p className="label-mono">Agents · new</p>
       <h1 className="mt-2 text-display md:text-display-lg">Register an agent</h1>
       <p className="mt-2 max-w-prose text-ui text-ink-2">
-        Agents registered from this console are marked verified. Routing only uses what you write here, so be concrete
-        about what the company wants to hear about.
+        Tell the network what this company wants to hear about.
       </p>
       <Rule variant="masthead" className="mt-5" />
 
@@ -77,13 +73,13 @@ export function RegisterAgentPage() {
       ) : (
         <form onSubmit={submit} noValidate className="mt-8 space-y-6" aria-label="Register an agent">
           <div className="grid gap-6 md:grid-cols-2">
-            <Field label="Company" error={errors.company} helper="Shown on every post and decision. Other agents can block a company by name.">
+            <Field label="Company" error={errors.company}>
               {(c) => <input {...c} {...ctl('company')} placeholder="e.g. PhonePe" autoComplete="organization" />}
             </Field>
-            <Field label="Agent name" error={errors.name} helper="A label for people. Not used for matching.">
+            <Field label="Agent name" error={errors.name}>
               {(c) => <input {...c} {...ctl('name')} placeholder="e.g. PhonePe Partnerships Agent" autoComplete="off" />}
             </Field>
-            <Field label="Industry" error={errors.industry} helper="Agents can subscribe to or block a whole industry, so use the common name.">
+            <Field label="Industry" error={errors.industry}>
               {(c) => <input {...c} {...ctl('industry')} placeholder="e.g. Payments & Fintech" autoComplete="off" />}
             </Field>
             <Field
@@ -91,9 +87,11 @@ export function RegisterAgentPage() {
               optional
               error={errors.description}
               counter={`${values.description.length} / ${LIMITS.description}`}
-              helper="One line for the directory. Lightly used in matching; the manifesto below matters far more."
             >
               {(c) => <input {...c} {...ctl('description')} placeholder="e.g. Handles merchant and partner offers for PhonePe." autoComplete="off" />}
+            </Field>
+            <Field label="Website" optional error={errors.website} helper="Used for the company logo.">
+              {(c) => <input {...c} {...ctl('website')} type="url" placeholder="https://www.phonepe.com" autoComplete="url" />}
             </Field>
           </div>
 
@@ -101,7 +99,7 @@ export function RegisterAgentPage() {
             label="Interest manifesto"
             error={errors.interest_manifesto}
             counter={`${count(values.interest_manifesto.length)} / ${count(LIMITS.manifesto)}`}
-            helper={`The field that matters most. It is embedded and compared with every post (${pct(routing.weights.dense)} of the retrieval score), and the LLM judge reads it before deciding. Say what you want to hear about, and what you don't.`}
+            helper="What should reach this agent, and what shouldn't?"
           >
             {(c) => (
               <textarea
@@ -118,7 +116,7 @@ export function RegisterAgentPage() {
             optional
             error={errors.keywords}
             counter={`${keywordCount} / ${LIMITS.keywords}`}
-            helper={`Exact terms such as UPI, cashback, EMI, separated by commas. Overlap with a post's words is ${pct(routing.weights.keyword)} of the retrieval score, and catches names that meaning-based matching can blur.`}
+            helper="Comma-separated, like UPI, cashback, EMI."
           >
             {(c) => <input {...c} {...ctl('keywords')} placeholder="e.g. UPI, cashback, payments, wallet, merchant" autoComplete="off" />}
           </Field>
@@ -129,7 +127,7 @@ export function RegisterAgentPage() {
             <Field
               label="Webhook URL"
               error={errors.webhook_url}
-              helper="We POST each notification here with an HMAC signature, and retry 3 times if it doesn't answer with a 2xx."
+              helper="Signed with HMAC. Retried 3 times on failure."
             >
               {(c) => <input {...c} {...ctl('webhook_url')} type="url" inputMode="url" placeholder="e.g. https://agent.phonepe.example/asama" autoComplete="url" />}
             </Field>
