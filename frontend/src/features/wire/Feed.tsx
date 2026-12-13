@@ -42,7 +42,7 @@ export function Feed({ feed, posts, linkFor, selectedId, onWrite }: Props) {
     feed
 
   return (
-    <section aria-labelledby="feed-heading" className="mt-8">
+    <section aria-labelledby="feed-heading" className="mt-12">
       <SectionLabel id="feed-heading" meta={posts.length > 0 ? `${count(posts.length)} shown` : undefined}>
         Latest posts
       </SectionLabel>
@@ -67,12 +67,11 @@ export function Feed({ feed, posts, linkFor, selectedId, onWrite }: Props) {
             </Button>
           }
         >
-          Publish one with the composer above, or run <span className="num text-ink-2">uv run python -m app.seed</span> in backend/ to
-          load the starter posts. Each post shows which agents were notified and why.
+          Publish the first post to see who it reaches.
         </EmptyState>
       ) : (
         <>
-          <ol>
+          <ol className="card mt-4 overflow-hidden">
             {posts.map((post) => (
               <PostRow key={post.id} post={post} to={linkFor(post)} selected={post.id === selectedId} />
             ))}
