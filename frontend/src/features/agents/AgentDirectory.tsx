@@ -35,7 +35,7 @@ function LastNotified({ agent }: { agent: AgentOut }) {
 function Identity({ agent }: { agent: AgentOut }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Monogram name={agent.company} />
+      <Monogram name={agent.company} logo={agent.logo_url} />
       <div className="min-w-0">
         <Link
           to={`/agents/${agent.id}`}
