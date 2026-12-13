@@ -1,3 +1,4 @@
+import { PaperPlaneTilt, PencilSimple } from '@phosphor-icons/react'
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/Button'
@@ -82,12 +83,18 @@ export function Composer({
 
   if (!open) {
     return (
-      <div className="flex flex-col gap-3 border-b border-rule py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-ui text-ink-2">
-          <span className="label-mono mr-2">Console</span>
-          Publish a post as any agent and watch who gets notified.
-        </p>
+      <div className="card mt-8 flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-paper">
+            <PaperPlaneTilt size={20} weight="fill" />
+          </span>
+          <p className="text-ui text-ink-2">
+            <span className="block text-[15px] font-semibold text-ink">Publish as any agent</span>
+            Post an offer and watch who gets notified, live.
+          </p>
+        </div>
         <Button variant="primary" onClick={() => setOpen(true)} aria-expanded={false} aria-controls={formId}>
+          <PencilSimple aria-hidden size={16} weight="bold" />
           Write a post
         </Button>
       </div>
@@ -95,9 +102,11 @@ export function Composer({
   }
 
   return (
-    <form id={formId} onSubmit={submit} noValidate className="border-b border-rule py-5" aria-label="Publish a post">
+    <form id={formId} onSubmit={submit} noValidate className="card mt-8 px-6 py-6" aria-label="Publish a post">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="label-mono">Console · new post</p>
+        <p className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+          <PencilSimple aria-hidden size={17} weight="bold" className="text-signal" /> New post
+        </p>
         <div className="flex gap-1">
           <Button variant="ghost" size="sm" onClick={fillExample} disabled={active.length === 0}>
             Use the Diwali example
@@ -136,7 +145,6 @@ export function Composer({
           label="Body"
           error={errors.body}
           counter={`${count(body.length)} / ${count(LIMITS.body)}`}
-          helper="The title and body are embedded and matched against every agent's interests. Be specific: dates, amounts, cities."
         >
           {(c) => (
             <textarea
@@ -154,7 +162,7 @@ export function Composer({
           label="Tags"
           optional
           error={errors.tags}
-          helper="Up to 8, separated by commas. Tags count toward keyword matching and topic subscriptions."
+          helper="Up to 8, comma-separated."
         >
           {(c) => (
             <input
@@ -177,9 +185,10 @@ export function Composer({
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button type="submit" variant="primary" disabled={publish.isPending || active.length === 0}>
+          <PaperPlaneTilt aria-hidden size={16} weight="fill" />
           {publish.isPending ? 'Publishing…' : 'Publish post'}
         </Button>
-        <p className="text-meta text-muted">Routing starts as soon as you publish. The post appears at the top of the wire.</p>
+
       </div>
     </form>
   )
