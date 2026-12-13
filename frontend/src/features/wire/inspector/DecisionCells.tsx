@@ -15,7 +15,7 @@ import { isRejected } from './decision'
 export function CompanyCell({ d }: { d: DecisionOut }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <Monogram name={d.agent.company} />
+      <Monogram name={d.agent.company} logo={d.agent.logo_url} />
       <div className="min-w-0">
         <Link
           to={`/agents/${d.agent.id}`}
