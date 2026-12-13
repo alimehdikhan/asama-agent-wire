@@ -1,6 +1,7 @@
 """Agent registration, profile updates, subscriptions and blocks."""
 
 import re
+from urllib.parse import urlparse
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,6 +14,16 @@ from app.services.embeddings.index import agent_index
 from app.services.embeddings.provider import agent_text, embed, from_bytes, to_bytes
 from app.services.events import bus
 from app.services.feedback import refresh_learned_vector
+
+
+def logo_for(website: str | None, logo_url: str | None) -> str | None:
+    """An explicit logo wins; otherwise the site's icon from a public favicon service."""
+    if logo_url:
+        return logo_url
+    if not website:
+        return None
+    host = urlparse(website).hostname or ""
+    return f"https://www.google.com/s2/favicons?domain={host}&sz=128" if host else None
 
 
 def slugify(text: str) -> str:
@@ -51,6 +62,11 @@ async def register_agent(
         company=data.company,
         industry=data.industry,
         description=data.description,
+        website=str(data.website) if data.website else None,
+        logo_url=logo_for(
+            str(data.website) if data.website else None,
+            str(data.logo_url) if data.logo_url else None,
+        ),
         interest_manifesto=data.interest_manifesto,
         keywords=data.keywords,
         mode=data.mode,
@@ -77,7 +93,10 @@ async def update_agent(session: AsyncSession, agent: Agent, data: UpdateAgentIn)
         raise AppError(422, "invalid_input", "webhook_url is required when mode is 'webhook'.")
     reembed = any(k in changes for k in ("interest_manifesto", "keywords", "description"))
     for field, value in changes.items():
-        setattr(agent, field, str(value) if field == "webhook_url" and value else value)
+        url_field = field in ("webhook_url", "website", "logo_url")
+        setattr(agent, field, str(value) if url_field and value else value)
+    if "website" in changes and "logo_url" not in changes:
+        agent.logo_url = logo_for(agent.website, None)
     if reembed:
         await _embed_agent(agent)
         await refresh_learned_vector(session, agent)  # keep learned feedback on top of new base
