@@ -1,0 +1,16 @@
+# One-click deploy on Render (free plan):
+#   https://render.com/deploy?repo=https://github.com/alimehdikhan/asama-agent-wire
+# Render asks for GROQ_API_KEY during setup; it is stored as a secret, never in the repo.
+services:
+  - type: web
+    name: asama-agent-wire
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CONSOLE_TOKEN
+        value: dev-console-token
