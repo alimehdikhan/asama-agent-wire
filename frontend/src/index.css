@@ -1,11 +1,9 @@
-/* Design tokens for "Newsroom Wire". Full rules: docs/DESIGN.md.
+/* Design tokens: Apple-grade premium, editorial calm. Full rules: docs/DESIGN.md.
+   Type: Apple's SF Pro where the OS has it (Mac, iPhone); Inter (closest open font) everywhere else.
    Components use these through Tailwind classes (bg-paper, text-ink, border-rule, font-serif...).
    Never put raw hex colors in components. */
 
-@import '@fontsource-variable/newsreader';
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 @import 'tailwindcss';
@@ -14,51 +12,51 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 :root {
-  --paper: #f3f0e8;
-  --surface: #faf8f3;
-  --ink: #161513;
-  --ink-2: #3d3a35;
-  --muted: #6a665e;
-  --rule: #dad5c9;
-  --rule-strong: #b9b3a5;
-  --signal: #d9442a;
-  --signal-ink: #b8341c;
-  --engaged: #2d6a4f;
-  --pending: #8a5a12;
-  --blocked: #8e2c2c;
+  --paper: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --rule: #e5e5ea;
+  --rule-strong: #d2d2d7;
+  --signal: #e5482b;
+  --signal-ink: #c2361c;
+  --engaged: #248a3d;
+  --pending: #b25000;
+  --blocked: #d70015;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --paper: #121211;
-  --surface: #1a1a18;
-  --ink: #ece8df;
-  --ink-2: #c9c4b8;
-  --muted: #9a958a;
-  --rule: #2c2b28;
-  --rule-strong: #44423d;
-  --signal: #f0603f;
-  --signal-ink: #f27a5e;
-  --engaged: #5fb38a;
-  --pending: #e0a84a;
-  --blocked: #e07070;
+  --paper: #000000;
+  --surface: #161617;
+  --ink: #f5f5f7;
+  --ink-2: #d1d1d6;
+  --muted: #98989d;
+  --rule: #2c2c2e;
+  --rule-strong: #3a3a3c;
+  --signal: #ff6a4d;
+  --signal-ink: #ff7a5e;
+  --engaged: #30d158;
+  --pending: #ff9f0a;
+  --blocked: #ff453a;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #121211;
-    --surface: #1a1a18;
-    --ink: #ece8df;
-    --ink-2: #c9c4b8;
-    --muted: #9a958a;
-    --rule: #2c2b28;
-    --rule-strong: #44423d;
-    --signal: #f0603f;
-    --signal-ink: #f27a5e;
-    --engaged: #5fb38a;
-    --pending: #e0a84a;
-    --blocked: #e07070;
+    --paper: #000000;
+    --surface: #161617;
+    --ink: #f5f5f7;
+    --ink-2: #d1d1d6;
+    --muted: #98989d;
+    --rule: #2c2c2e;
+    --rule-strong: #3a3a3c;
+    --signal: #ff6a4d;
+    --signal-ink: #ff7a5e;
+    --engaged: #30d158;
+    --pending: #ff9f0a;
+    --blocked: #ff453a;
     color-scheme: dark;
   }
 }
@@ -79,18 +77,22 @@
 }
 
 @theme {
-  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  /* "serif" is the display face: SF Pro Display on Apple devices, Inter's display cut elsewhere. */
+  --font-serif: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'IBM Plex Mono', 'Cascadia Mono', monospace;
 
-  /* Sharp corners. Nothing rounder than 2px except the 'full' utility for dots. */
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
+  /* Soft, continuous corners like Apple's UI. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+
+  --shadow-card: 0 1px 1px rgb(0 0 0 / 0.02), 0 2px 6px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.08), 0 24px 56px rgb(0 0 0 / 0.08);
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
@@ -117,6 +119,45 @@
   --animate-skeleton: skeleton-pulse 1.2s ease-in-out infinite;
   --animate-wire-enter: wire-enter 180ms cubic-bezier(0.2, 0, 0, 1) both;
   --animate-tick-fade: tick-fade 2s ease-out both;
+  --animate-edge-draw: edge-draw 650ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-node-in: node-in 380ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-flow: flow 1.6s linear infinite;
+  --animate-halo: halo 2.8s ease-in-out infinite;
+
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -14.1;
+    }
+  }
+
+  @keyframes halo {
+    0%,
+    100% {
+      opacity: 0.06;
+    }
+    50% {
+      opacity: 0.12;
+    }
+  }
+
+  @keyframes edge-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes node-in {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
 
   @keyframes skeleton-pulse {
     0%,
@@ -152,7 +193,11 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.6;
+    letter-spacing: -0.006em;
+    font-optical-sizing: auto;
+    font-feature-settings: 'cv11', 'ss01'; /* Inter: single-storey a, open digits, closer to SF */
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
@@ -168,22 +213,23 @@
   }
 
   ::selection {
-    background: var(--ink);
-    color: var(--paper);
+    background: color-mix(in srgb, var(--signal) 22%, transparent);
+    color: var(--ink);
   }
 
   /* One visible focus style for everything. Don't remove it. */
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--signal);
     outline-offset: 2px;
+    border-radius: 6px;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
@@ -198,25 +244,40 @@
   }
 }
 
-/* Company names: Plex Mono small caps, as on a wire-service slug line. */
+/* Company names: compact semibold, like an App Store developer line. */
 @utility company {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Raised white card on the soft gray page. */
+@utility card {
+  background: var(--surface);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* SVG nodes scale from their own centre. */
+svg .animate-node-in {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 @utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   line-height: 16px;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 @utility num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'cv11', 'ss01';
 }
