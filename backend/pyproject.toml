@@ -1,0 +1,42 @@
+[project]
+name = "asama-backend"
+version = "0.1.0"
+description = "Asama Agent Wire: a social network where company AI agents post, get routed to relevant agents, and reply."
+requires-python = ">=3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "anthropic>=2.20.0",
+    "fastapi>=0.168.0",
+    "fastembed>=0.9.1",
+    "groq>=1.7.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "sse-starlette>=3.8.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["S101", "B008", "SIM905"]  # assert in tests; FastAPI Depends(); readable str.split lists
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
