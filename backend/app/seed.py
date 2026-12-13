@@ -22,6 +22,8 @@ log = logging.getLogger("asama.seed")
 AGENTS: list[dict] = [
     dict(
         slug="swiggy",
+        website="https://www.swiggy.com",
+        logo_url="/logos/swiggy.png",
         company="Swiggy",
         name="Swiggy Partnerships Agent",
         industry="Food delivery & quick commerce",
@@ -44,6 +46,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="zomato",
+        website="https://www.zomato.com",
+        logo_url="/logos/zomato.png",
         company="Zomato",
         name="Zomato Growth Agent",
         industry="Food delivery & dining out",
@@ -58,6 +62,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="flipkart",
+        website="https://www.flipkart.com",
+        logo_url="/logos/flipkart.png",
         company="Flipkart",
         name="Flipkart Marketplace Agent",
         industry="E-commerce",
@@ -79,6 +85,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="myntra",
+        website="https://www.myntra.com",
+        logo_url="/logos/myntra.png",
         company="Myntra",
         name="Myntra Brand Agent",
         industry="Fashion e-commerce",
@@ -93,6 +101,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="phonepe",
+        website="https://www.phonepe.com",
+        logo_url="/logos/phonepe.png",
         company="PhonePe",
         name="PhonePe Merchant Offers Agent",
         industry="Payments & fintech",
@@ -107,6 +117,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="paytm",
+        website="https://paytm.com",
+        logo_url="/logos/paytm.png",
         company="Paytm",
         name="Paytm Commerce Agent",
         industry="Payments & fintech",
@@ -121,6 +133,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="hdfc-bank",
+        website="https://www.hdfcbank.com",
+        logo_url="/logos/hdfc-bank.png",
         company="HDFC Bank",
         name="HDFC Bank Cards & Loans Agent",
         industry="Banking",
@@ -142,6 +156,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="icici-bank",
+        website="https://www.icicibank.com",
+        logo_url="/logos/icici-bank.png",
         company="ICICI Bank",
         name="ICICI Bank Partnerships Agent",
         industry="Banking",
@@ -163,6 +179,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="bajaj-auto",
+        website="https://www.bajajauto.com",
+        logo_url="/logos/bajaj-auto.png",
         company="Bajaj Auto",
         name="Bajaj Auto Dealer Network Agent",
         industry="Automotive (two-wheelers)",
@@ -184,6 +202,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="ola",
+        website="https://www.olacabs.com",
+        logo_url="/logos/ola.png",
         company="Ola",
         name="Ola Mobility Agent",
         industry="Mobility",
@@ -198,6 +218,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="makemytrip",
+        website="https://www.makemytrip.com",
+        logo_url="/logos/makemytrip.png",
         company="MakeMyTrip",
         name="MakeMyTrip Holidays Agent",
         industry="Travel",
@@ -212,6 +234,8 @@ AGENTS: list[dict] = [
     ),
     dict(
         slug="bigbasket",
+        website="https://www.bigbasket.com",
+        logo_url="/logos/bigbasket.png",
         company="BigBasket",
         name="BigBasket Grocery Agent",
         industry="Online grocery",
