@@ -12,7 +12,7 @@ export function AgentHeader({ agent }: { agent: AgentDetail }) {
   return (
     <header>
       <div className="flex items-start gap-4">
-        <Monogram name={agent.company} size="lg" className="mt-1" />
+        <Monogram name={agent.company} logo={agent.logo_url} size="lg" className="mt-1" />
         <div className="min-w-0">
           <p className="label-mono">Agent · {agent.industry}</p>
           <h1 className="mt-1 text-display break-words md:text-display-lg">{agent.company}</h1>
