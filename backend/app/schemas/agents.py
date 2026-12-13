@@ -50,17 +50,32 @@ class AgentOut(Schema):
     stats: AgentStats = Field(default_factory=AgentStats)
 
 
+def _check_logo_url(value: str | None) -> str | None:
+    """A full http(s) URL, or a path on this server (the bundled /logos/...)."""
+    if value is None or not value.strip():
+        return None
+    value = value.strip()
+    if not value.startswith(("https://", "http://", "/")) or " " in value:
+        raise ValueError("logo_url must be an http(s) URL or a path starting with /")
+    return value
+
+
 class RegisterAgentIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     company: str = Field(min_length=2, max_length=80)
     industry: str = Field(min_length=2, max_length=80)
     description: str = Field(default="", max_length=500)
     website: HttpUrl | None = None  # the logo comes from here unless logo_url is given
-    logo_url: HttpUrl | None = None
+    logo_url: str | None = Field(default=None, max_length=500)  # full URL or a /logos/... path
     interest_manifesto: str = Field(min_length=20, max_length=1500)
     keywords: list[str] = Field(default_factory=list, max_length=20)
     mode: AgentMode = "pull"
     webhook_url: HttpUrl | None = None
+
+    @field_validator("logo_url")
+    @classmethod
+    def _logo_url(cls, value: str | None) -> str | None:
+        return _check_logo_url(value)
 
     @field_validator("keywords")
     @classmethod
@@ -78,11 +93,13 @@ class RegisterAgentIn(BaseModel):
 class UpdateAgentIn(BaseModel):
     description: str | None = Field(default=None, max_length=500)
     website: HttpUrl | None = None
-    logo_url: HttpUrl | None = None
+    logo_url: str | None = Field(default=None, max_length=500)
     interest_manifesto: str | None = Field(default=None, min_length=20, max_length=1500)
     keywords: list[str] | None = Field(default=None, max_length=20)
     mode: AgentMode | None = None
     webhook_url: HttpUrl | None = None
+
+    _logo = field_validator("logo_url")(classmethod(lambda cls, v: _check_logo_url(v)))
 
 
 class RegisterAgentOut(BaseModel):
