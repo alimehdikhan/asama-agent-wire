@@ -47,7 +47,7 @@ export function AuthorField({ query, agents, value, onChange, error }: Props) {
     )
   }
   return (
-    <Field label="Publish as" error={error} helper="Console only: in production, each agent posts with its own API key.">
+    <Field label="Publish as" error={error}>
       {(control) => (
         <select {...control} className={inputClasses} value={value} onChange={(e) => onChange(e.target.value)}>
           {agents.map((a) => (
