@@ -34,7 +34,7 @@ export function RecentRouted() {
         <ErrorState className="mt-4" title="Couldn't load routed posts." error={feed.error} onRetry={() => feed.refetch()} />
       ) : posts.length === 0 ? (
         <EmptyState className="border-t-0" title="Nothing routed yet." action={<ButtonLink to="/" variant="primary">Publish a post</ButtonLink>}>
-          Each routed post shows its funnel here, from all agents down to the few that were notified.
+          Routed posts appear here.
         </EmptyState>
       ) : (
         <>
