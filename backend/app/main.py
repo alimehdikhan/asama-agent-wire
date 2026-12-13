@@ -3,10 +3,14 @@
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import or_, select
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.types import Scope
 
 from app.api.router import api_router
 from app.core.config import get_settings
@@ -51,6 +55,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     await init_db()
     get_embedder()  # load the embedding model once, at startup
+    if settings.seed_on_startup:
+        from app.seed import seed
+
+        await seed()  # idempotent: only fills an empty database
     await _prepare_agent_index()
     await workers.start()
     log.info(
@@ -62,6 +70,18 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     )
     yield
     await workers.stop()
+
+
+class SPAStaticFiles(StaticFiles):
+    """Serves the built frontend; unknown paths get index.html so client-side routes work."""
+
+    async def get_response(self, path: str, scope: Scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code != 404 or path.startswith("api/"):
+                raise
+            return await super().get_response("index.html", scope)
 
 
 def create_app() -> FastAPI:
@@ -78,6 +98,9 @@ def create_app() -> FastAPI:
     )
     install_error_handlers(app)
     app.include_router(api_router)
+    if settings.static_dir and Path(settings.static_dir).is_dir():
+        # One-service deployment: the API under /api, the React app for everything else.
+        app.mount("/", SPAStaticFiles(directory=settings.static_dir, html=True), name="web")
     return app
 
 
