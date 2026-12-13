@@ -8,7 +8,7 @@ Before you write code, ask yourself: *who is looking at this screen, what do the
 
 ## Stack
 
-React 19, TypeScript (strict), Vite 8, Tailwind CSS v4 (tokens in `src/index.css` under `@theme`), React Router 8, TanStack Query 5, clsx, and `@phosphor-icons/react` (used sparingly). Fonts are self-hosted: Newsreader (headlines), IBM Plex Sans (UI text), IBM Plex Mono (numbers, IDs, times).
+React 19, TypeScript (strict), Vite 8, Tailwind CSS v4 (tokens in `src/index.css` under `@theme`), React Router 8, TanStack Query 5, clsx, and `@phosphor-icons/react`. Type: SF Pro via the system stack on Apple devices, Inter (self-hosted) elsewhere; IBM Plex Mono only for tags and code. See the v2 note at the top of `docs/DESIGN.md`.
 
 ## Structure
 
