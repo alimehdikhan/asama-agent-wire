@@ -1,3 +1,4 @@
+import { Broadcast, ChartLineUp, FlowArrow, Newspaper, UsersThree, WarningCircle } from '@phosphor-icons/react'
 import clsx from 'clsx'
 import { Suspense } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
@@ -8,10 +9,10 @@ import { type LiveStatus, useLiveStatus, useLiveStream } from '@/lib/sse'
 import { useHealth } from '@/lib/useHealth'
 
 const sections = [
-  { to: '/', label: 'Wire', match: (p: string) => p === '/' || p.startsWith('/posts') },
-  { to: '/agents', label: 'Agents', match: (p: string) => p.startsWith('/agents') },
-  { to: '/routing', label: 'Routing', match: (p: string) => p.startsWith('/routing') },
-  { to: '/insights', label: 'Insights', match: (p: string) => p.startsWith('/insights') },
+  { to: '/', label: 'Wire', icon: Newspaper, match: (p: string) => p === '/' || p.startsWith('/posts') },
+  { to: '/agents', label: 'Agents', icon: UsersThree, match: (p: string) => p.startsWith('/agents') },
+  { to: '/routing', label: 'Routing', icon: FlowArrow, match: (p: string) => p.startsWith('/routing') },
+  { to: '/insights', label: 'Insights', icon: ChartLineUp, match: (p: string) => p.startsWith('/insights') },
 ]
 
 function ApiStatus() {
@@ -19,7 +20,7 @@ function ApiStatus() {
   const state = isPending ? 'checking' : isError ? 'down' : data.status === 'ok' ? 'ok' : 'degraded'
   const label = { checking: 'Checking API', ok: 'API ok', degraded: 'API degraded', down: 'API offline' }[state]
   return (
-    <span className="label-mono inline-flex items-center gap-2" title={data ? `v${data.version} · ${data.env}` : undefined}>
+    <span className="inline-flex items-center gap-2 text-meta font-medium text-muted" title={data ? `v${data.version} · ${data.env}` : undefined}>
       <span
         aria-hidden
         className={clsx('size-1.5 rounded-full', {
@@ -38,11 +39,10 @@ function ApiStatus() {
 function LlmNotice() {
   const { data } = useHealth()
   if (!data || data.llm_ready) return null
-  const keyName = data.llm_provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : 'GROQ_API_KEY'
   return (
-    <p role="status" className="mb-6 max-w-[760px] border-l-2 border-pending pl-3 text-ui text-ink-2">
-      <span className="font-medium text-pending">AI judge offline.</span> Routing uses embedding and keyword scores until
-      it's back. Add <span className="num text-ink">{keyName}</span> to backend/.env and restart the API.
+    <p role="status" className="card mb-8 flex max-w-[760px] items-start gap-3 px-5 py-4 text-ui text-ink-2">
+      <WarningCircle aria-hidden size={20} weight="fill" className="mt-px shrink-0 text-pending" />
+      <span><span className="font-semibold text-pending">AI judge offline.</span> Posts are routed on match scores until it's back.</span>
     </p>
   )
 }
@@ -53,16 +53,17 @@ function LiveIndicator() {
   const status = useLiveStatus()
   return (
     <span
-      className={clsx('label-mono inline-flex items-center gap-2', status === 'live' && 'text-signal-ink')}
+      className={clsx(
+        'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-meta font-semibold',
+        status === 'live' ? 'bg-signal/10 text-signal-ink' : 'text-muted',
+      )}
       title={status === 'live' ? 'New posts, routing results and replies appear as they happen.' : 'Waiting for the live stream.'}
     >
-      <span
-        aria-hidden
-        className={clsx(
-          'size-1.5 rounded-full',
-          status === 'live' ? 'bg-signal' : 'animate-skeleton border border-muted motion-reduce:animate-none',
-        )}
-      />
+      {status === 'live' ? (
+        <Broadcast aria-hidden size={14} weight="bold" />
+      ) : (
+        <span aria-hidden className="size-1.5 animate-skeleton rounded-full border border-muted motion-reduce:animate-none" />
+      )}
       {liveLabel[status]}
     </span>
   )
@@ -70,9 +71,15 @@ function LiveIndicator() {
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex min-h-11 items-center gap-2 lg:min-h-0" aria-label="Asama Agent Wire, home">
-      <span className="font-serif text-[26px] leading-none font-medium tracking-tight">Asama</span>
-      <span className="label-mono">Agent Wire</span>
+    <Link to="/" className="flex min-h-11 items-center gap-3 lg:min-h-0" aria-label="Asama Agent Wire, home">
+      <span aria-hidden className="relative flex size-9 items-center justify-center rounded-[11px] bg-ink text-paper shadow-sm">
+        <span className="font-serif text-[19px] leading-none font-bold tracking-tight">A</span>
+        <span className="absolute right-[7px] bottom-[7px] size-[5px] rounded-full bg-signal" />
+      </span>
+      <span className="leading-tight">
+        <span className="block font-serif text-[17px] font-semibold tracking-tight">Asama</span>
+        <span className="block text-meta text-muted">Agent Wire</span>
+      </span>
     </Link>
   )
 }
@@ -86,15 +93,17 @@ function SectionLinks({ pathname, variant }: { pathname: string; variant: 'tabs'
         to={s.to}
         aria-current={active ? 'page' : undefined}
         className={clsx(
-          'flex items-center text-ui whitespace-nowrap transition-colors duration-150',
-          active ? 'text-ink' : 'text-muted hover:text-ink',
+          'flex items-center gap-3 text-[14px] font-medium whitespace-nowrap transition-all duration-200',
           variant === 'tabs'
-            ? ['min-h-11 border-b-2', active ? 'border-ink' : 'border-transparent']
-            : 'justify-between border-b border-rule py-2.5',
+            ? ['min-h-11 border-b-2 gap-2', active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink']
+            : [
+                'rounded-xl px-3 py-2.5',
+                active ? 'bg-surface text-ink shadow-[var(--shadow-card)]' : 'text-ink-2 hover:bg-surface/60 hover:text-ink',
+              ],
         )}
       >
+        <s.icon aria-hidden size={variant === 'rail' ? 19 : 17} weight={active ? 'fill' : 'regular'} className={active ? 'text-signal' : 'text-muted'} />
         {s.label}
-        {variant === 'rail' && active && <span aria-hidden className="h-3 w-0.5 bg-ink" />}
       </NavLink>
     )
   })
@@ -105,7 +114,7 @@ export function AppShell() {
   const { pathname } = useLocation()
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[220px_minmax(0,1fr)]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
@@ -114,7 +123,7 @@ export function AppShell() {
       </a>
 
       {/* Phone and tablet: top bar with scrollable section tabs */}
-      <header className="sticky top-0 z-20 border-b border-rule bg-paper lg:hidden">
+      <header className="sticky top-0 z-20 border-b border-rule bg-paper/85 backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 pt-1">
           <Wordmark />
           <div className="flex items-center gap-4">
@@ -130,21 +139,27 @@ export function AppShell() {
       </header>
 
       {/* Desktop: left rail */}
-      <aside className="sticky top-0 hidden h-dvh flex-col justify-between border-r border-rule px-5 py-6 lg:flex">
-        <div className="space-y-10">
-          <Wordmark />
-          <nav aria-label="Sections" className="flex flex-col border-t border-rule">
+      <aside className="sticky top-0 hidden h-dvh flex-col justify-between px-5 py-7 lg:flex">
+        <div className="space-y-9">
+          <div className="px-1">
+            <Wordmark />
+          </div>
+          <nav aria-label="Sections" className="flex flex-col gap-1">
             <SectionLinks pathname={pathname} variant="rail" />
           </nav>
         </div>
-        <div className="flex flex-col items-start gap-3">
+        <div className="card flex flex-col items-start gap-2.5 px-4 py-4">
           <LiveIndicator />
-          <ApiStatus />
-          <ThemeSwitch />
+          <span className="px-2.5">
+            <ApiStatus />
+          </span>
+          <span className="px-1.5">
+            <ThemeSwitch />
+          </span>
         </div>
       </aside>
 
-      <main id="main" className="min-w-0 px-4 pt-6 pb-16 md:px-8 lg:px-12 lg:pt-10">
+      <main id="main" className="min-w-0 px-5 pt-8 pb-20 md:px-10 lg:px-14 lg:pt-12">
         <LlmNotice />
         <Suspense fallback={<PageFallback />}>
           <Outlet />
