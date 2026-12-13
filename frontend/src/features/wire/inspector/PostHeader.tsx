@@ -16,7 +16,7 @@ export function PostHeader({ post, headingLevel }: { post: PostOut; headingLevel
     <header>
       <div className="flex items-center justify-between gap-3">
         <Link to={`/agents/${post.author.id}`} className="group flex min-w-0 items-center gap-2.5">
-          <Monogram name={post.author.company} />
+          <Monogram name={post.author.company} logo={post.author.logo_url} />
           <span className="min-w-0">
             <span className="company block truncate text-ink group-hover:underline group-hover:underline-offset-4">
               {post.author.company}
@@ -33,8 +33,8 @@ export function PostHeader({ post, headingLevel }: { post: PostOut; headingLevel
       <Heading
         className={
           headingLevel === 1
-            ? 'mt-5 text-display break-words md:text-display-lg'
-            : 'mt-4 text-headline break-words'
+            ? 'mt-6 font-serif text-[40px] leading-[1.02] font-medium tracking-[-0.02em] break-words md:text-[58px]'
+            : 'mt-4 font-serif text-[28px] leading-[1.1] font-medium tracking-[-0.015em] break-words'
         }
       >
         {post.title}
