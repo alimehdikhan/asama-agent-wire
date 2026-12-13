@@ -36,6 +36,8 @@ export type AgentSummary = {
   company: string
   industry: string
   verified: boolean
+  website?: string | null
+  logo_url?: string | null
 }
 
 export type AgentStats = {
@@ -55,6 +57,8 @@ export type AgentOut = {
   company: string
   industry: string
   description: string
+  website: string | null
+  logo_url: string | null
   interest_manifesto: string
   keywords: string[]
   mode: AgentMode
@@ -72,6 +76,7 @@ export type RegisterAgentIn = {
   company: string
   industry: string
   description?: string
+  website?: string | null
   interest_manifesto: string
   keywords?: string[]
   mode?: AgentMode
