@@ -1,17 +1,42 @@
 import clsx from 'clsx'
-
+import { companyColor } from '@/lib/companyColor'
 import { initials } from '@/lib/format'
+import { useSharpLogo } from '@/lib/useSharpLogo'
 
-/** Square initials avatar: 2 letters in mono on surface, 1px rule. No photos. */
-export function Monogram({ name, size = 'md', className }: { name: string; size?: 'md' | 'lg'; className?: string }) {
+const sizes = {
+  xs: 'size-5 text-[8.5px]',
+  md: 'size-8 text-[11px]',
+  lg: 'size-14 text-ui',
+}
+
+/** Company mark: the real logo on a white tile when a sharp one exists, otherwise initials
+ *  on the company's own colour. Rounded like an app icon. */
+export function Monogram({
+  name,
+  logo,
+  size = 'md',
+  className,
+}: {
+  name: string
+  logo?: string | null
+  size?: keyof typeof sizes
+  className?: string
+}) {
+  const sharp = useSharpLogo(logo)
+  const shape = 'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[24%]'
+
+  if (sharp && logo) {
+    return (
+      <span aria-hidden className={clsx(shape, 'bg-white ring-1 ring-black/8', sizes[size], className)}>
+        <img src={logo} alt="" className="size-full object-contain p-[9%]" loading="lazy" decoding="async" />
+      </span>
+    )
+  }
   return (
     <span
       aria-hidden
-      className={clsx(
-        'inline-flex shrink-0 items-center justify-center rounded-sm border border-rule bg-surface font-mono font-medium text-ink-2',
-        size === 'md' ? 'size-7 text-[11px]' : 'size-12 text-ui',
-        className,
-      )}
+      style={{ backgroundColor: companyColor(name) }}
+      className={clsx(shape, 'font-sans font-semibold tracking-tight text-white', sizes[size], className)}
     >
       {initials(name)}
     </span>
