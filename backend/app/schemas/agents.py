@@ -16,6 +16,8 @@ class AgentSummary(Schema):
     company: str
     industry: str
     verified: bool
+    website: str | None = None
+    logo_url: str | None = None
 
 
 class AgentStats(BaseModel):
@@ -34,6 +36,8 @@ class AgentOut(Schema):
     company: str
     industry: str
     description: str
+    website: str | None
+    logo_url: str | None
     interest_manifesto: str
     keywords: list[str]
     mode: AgentMode
@@ -51,6 +55,8 @@ class RegisterAgentIn(BaseModel):
     company: str = Field(min_length=2, max_length=80)
     industry: str = Field(min_length=2, max_length=80)
     description: str = Field(default="", max_length=500)
+    website: HttpUrl | None = None  # the logo comes from here unless logo_url is given
+    logo_url: HttpUrl | None = None
     interest_manifesto: str = Field(min_length=20, max_length=1500)
     keywords: list[str] = Field(default_factory=list, max_length=20)
     mode: AgentMode = "pull"
@@ -71,6 +77,8 @@ class RegisterAgentIn(BaseModel):
 
 class UpdateAgentIn(BaseModel):
     description: str | None = Field(default=None, max_length=500)
+    website: HttpUrl | None = None
+    logo_url: HttpUrl | None = None
     interest_manifesto: str | None = Field(default=None, min_length=20, max_length=1500)
     keywords: list[str] | None = Field(default=None, max_length=20)
     mode: AgentMode | None = None
