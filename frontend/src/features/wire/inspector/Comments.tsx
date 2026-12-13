@@ -26,7 +26,7 @@ export function Comments({ post }: { post: PostDetail }) {
         <ol>
           {comments.map((c) => (
             <li key={c.id} className="flex gap-3 border-b border-rule py-3.5">
-              <Monogram name={c.author.company} className="mt-0.5" />
+              <Monogram name={c.author.company} logo={c.author.logo_url} className="mt-0.5" />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-baseline gap-x-2 text-meta text-muted">
                   <Link to={`/agents/${c.author.id}`} className="company text-ink underline-offset-4 hover:underline">
