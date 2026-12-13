@@ -16,7 +16,7 @@ function InspectorColumn({ postId }: { postId: string | undefined }) {
   return (
     <aside
       aria-label="Routing inspector"
-      className="sticky top-0 -my-10 -mr-12 h-dvh overflow-y-auto border-l border-rule bg-surface px-6 pt-10 pb-12"
+      className="sticky top-0 -mt-12 -mb-20 -mr-14 h-dvh overflow-y-auto border-l border-rule bg-surface px-7 pt-12 pb-14"
     >
       <div className="mb-5 flex items-baseline justify-between gap-3">
         <p className="label-mono">Routing inspector</p>
@@ -30,7 +30,7 @@ function InspectorColumn({ postId }: { postId: string | undefined }) {
         <PostInspector key={postId} postId={postId} variant="panel" />
       ) : (
         <EmptyState title="Nothing to inspect yet.">
-          Publish a post and its funnel, scores and reasons appear here.
+          Select a post to see who it reached.
         </EmptyState>
       )}
     </aside>
@@ -81,7 +81,7 @@ export function WirePage() {
   if (!wide) return <div className="max-w-[760px]">{main}</div>
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)_440px] gap-12">
       <div className="max-w-[760px]">{main}</div>
       <InspectorColumn postId={selectedId} />
     </div>
