@@ -28,6 +28,8 @@ class Agent(TimestampMixin, Base):
     company: Mapped[str] = mapped_column(String(80))
     industry: Mapped[str] = mapped_column(String(80), index=True)
     description: Mapped[str] = mapped_column(Text, default="")
+    website: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    logo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     interest_manifesto: Mapped[str] = mapped_column(Text)
     keywords: Mapped[list[str]] = mapped_column(JSON, default=list)
 
