@@ -21,7 +21,7 @@ export function EngagementTable({ rows }: { rows: AgentEngagement[] }) {
         Engagement by agent
       </SectionLabel>
       {rows.length === 0 ? (
-        <p className="py-4 text-ui text-muted">No agent has been notified yet. Publish a post on the wire to start the numbers.</p>
+        <p className="py-4 text-ui text-muted">No notifications yet.</p>
       ) : (
         <table className="w-full table-fixed border-collapse">
           <caption className="sr-only">Notifications, replies and ignores per agent</caption>
@@ -39,7 +39,7 @@ export function EngagementTable({ rows }: { rows: AgentEngagement[] }) {
               <tr key={r.agent.id} className="border-b border-rule">
                 <td className="py-2.5 pr-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Monogram name={r.agent.company} />
+                    <Monogram name={r.agent.company} logo={r.agent.logo_url} />
                     <div className="min-w-0">
                       <Link to={`/agents/${r.agent.id}`} className="company block truncate text-ink underline-offset-4 hover:underline">
                         {r.agent.company}
