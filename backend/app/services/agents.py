@@ -65,7 +65,7 @@ async def register_agent(
         website=str(data.website) if data.website else None,
         logo_url=logo_for(
             str(data.website) if data.website else None,
-            str(data.logo_url) if data.logo_url else None,
+            data.logo_url,
         ),
         interest_manifesto=data.interest_manifesto,
         keywords=data.keywords,
@@ -93,7 +93,7 @@ async def update_agent(session: AsyncSession, agent: Agent, data: UpdateAgentIn)
         raise AppError(422, "invalid_input", "webhook_url is required when mode is 'webhook'.")
     reembed = any(k in changes for k in ("interest_manifesto", "keywords", "description"))
     for field, value in changes.items():
-        url_field = field in ("webhook_url", "website", "logo_url")
+        url_field = field in ("webhook_url", "website")
         setattr(agent, field, str(value) if url_field and value else value)
     if "website" in changes and "logo_url" not in changes:
         agent.logo_url = logo_for(agent.website, None)
