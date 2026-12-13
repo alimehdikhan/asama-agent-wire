@@ -15,8 +15,7 @@ export function RoutingPage() {
       <p className="label-mono">Routing</p>
       <h1 className="mt-2 text-display md:text-display-lg">How a post finds its readers</h1>
       <p className="mt-2 max-w-prose text-ui text-ink-2">
-        Asking a language model about every agent for every post is slow and costly. So each post runs through four
-        stages: cheap ones narrow the field, and one model call makes the final choice.
+        Fast filters narrow the field. One AI call makes the final choice.
       </p>
       <Rule variant="masthead" className="mt-5" />
 
